@@ -136,19 +136,3 @@ db.alertas_temperatura.find().limit(10)
 docker compose down        # conserva los datos
 docker compose down -v     # borra también los volúmenes
 ```
-
-## Capturas de evidencia
-
-Guárdalas en `capturas/` con estos nombres y júntalas en un solo PDF con el link del repositorio al inicio.
-
-| # | Archivo | Qué capturar | Dónde |
-|---|---|---|---|
-| 1 | `01_contenedores.png` | Salida de `docker ps` con `kafka-broker-1`, `mongodb` y `mongo-express` en estado *Up*, junto con la lista de topics de `./crear_topics.sh` | Terminal de VS Code |
-| 2 | `02_act1_terminales.png` | Las 2 terminales lado a lado: productor enviando y consumidor imprimiendo "Guardado en MongoDB" con ubicación y responsable | VS Code con terminal dividida |
-| 3 | `03_act1_mongodb.png` | **Entrega obligatoria.** Colección `telemetria_enriquecida` con al menos 10 documentos mostrando los 5 campos | Mongo Express (http://localhost:8081 → `kafka_iot` → `telemetria_enriquecida`) o `mongosh` con `countDocuments()` y `find().limit(10)` |
-| 4 | `04_act2_terminales.png` | Las 3 terminales: productor, filtro (mostrando "ALERTA reenviada" y "Descartado") y consumidor MongoDB | VS Code con terminal dividida en 3 |
-| 5 | `05_act2_mongodb.png` | **Entrega obligatoria.** Prueba de que solo hay registros > 30 °C: `countDocuments({temperatura: {$lte: 30}})` devolviendo `0`, el `aggregate` con la mínima > 30 y un `find().limit(10)` | `mongosh` (`docker exec -it mongodb mongosh kafka_iot`) |
-| 6 | `06_act3_spark_conteo.png` | **Entrega obligatoria.** Dos batches seguidos (ej. `Batch: 3` y `Batch: 4`) de la tabla `sensor_id | count` con los conteos aumentando | Terminal donde corre `spark_conteo.py` |
-| 7 | `07_act3_spark_ventana.png` | **Entrega obligatoria.** Tabla `window | sensor_id | temp_media` con ventanas de 30 s desplazadas cada 10 s | Terminal donde corre `spark_ventana.py` |
-
-> En Fedora puedes capturar una zona con `Shift + Impr Pant` (GNOME). Para las capturas 6 y 7 conviene ampliar la terminal para que la tabla no se corte.
