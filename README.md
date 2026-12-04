@@ -1,7 +1,6 @@
 # EC.03.01 – Kafka
 
 **Alumno:** Gustavo Adalid Catalán Carmen · **Matrícula:** 125052712
-**Repositorio:** https://github.com/gustavoadalid1-debug/EC.03.01.-Kafka--GustavoAdalid
 
 Solución de las tres actividades de Apache Kafka: enriquecimiento de datos en vuelo, pipeline de dos topics y análisis en tiempo real con Spark Structured Streaming. Todo corre en local con Kafka en modo KRaft (Docker), MongoDB y scripts en Python.
 
@@ -57,7 +56,7 @@ Requiere el pipeline de la Actividad 2 corriendo (al menos `productor_sensor.py`
 
 Los scripts de Spark descargan solos el conector `spark-sql-kafka-0-10_2.12` con la misma versión de PySpark instalada (equivalente a `--packages org.apache.spark:spark-sql-kafka-0-10_2.12:<versión>`).
 
-## Puesta en marcha (Fedora + VS Code)
+## Ejecutarlo (Fedora + VS Code, en mi caso)
 
 ### 1. Requisitos
 
